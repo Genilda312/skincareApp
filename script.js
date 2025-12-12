@@ -1,6 +1,16 @@
+window.onload = function () {
+  const savedType = localStorage.getItem("skinType");
+  if (savedType) {
+    document.getElementById("skinType").value = savedType;
+    generateRoutine();
+  }
+};
+
 function generateRoutine() {
   const type = document.getElementById("skinType").value;
   const result = document.getElementById("result");
+
+  localStorage.setItem("skinType", type);
 
   let routine = "";
 
